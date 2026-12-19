@@ -10,7 +10,7 @@ import traceback
 from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import fatal_errors, models, service
+from . import __version__, fatal_errors, models, service
 from .epson import EpsonCtrl, job_head_cleaning, job_nozzle_check, send_raw_job
 
 log = logging.getLogger("epson.gui")
@@ -89,7 +89,7 @@ class App(tk.Tk):
         lg.setLevel(logging.DEBUG)
         lg.addHandler(self.traffic)
         lg.propagate = False
-        self.title("Epson Tool")
+        self.title(f"Epson Tool {__version__}")
         self.geometry("880x640")
         self.minsize(760, 560)
         self.printers = []

@@ -6,7 +6,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import fatal_errors, models, service
+from . import __version__, fatal_errors, models, service
 from .epson import EpsonCtrl, job_head_cleaning, job_nozzle_check, send_raw_job
 
 
@@ -232,6 +232,7 @@ def cmd_models(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="epson_tool", description="Herramienta USB para impresoras Epson")
+    ap.add_argument("--version", action="version", version=f"epson_tool {__version__}")
     ap.add_argument("-v", "--verbose", action="store_true", help="muestra el tráfico USB en hex")
     ap.add_argument("-d", "--device", type=int, help="índice de impresora (ver `list`)")
     ap.add_argument("-m", "--model", help="modelo a usar en lugar del detectado (ej. L3150)")
