@@ -1,0 +1,11 @@
+# Backups de EEPROM: datos de cada impresora (clientes)
+backups/
+
+# Python / build
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec
+*.log
